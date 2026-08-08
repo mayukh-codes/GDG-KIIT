@@ -19,21 +19,27 @@ All agents publish pending decisions to a shared Decision Ledger. Human approval
 ## Repository structure
 
 - `src/` — TypeScript source for the agent logic and ledger
-- `data/` — ledger JSON artifacts and sample decisions
+- `data/` — ledger JSON artifacts and audit logs
+- `public/` — optional viewer for the ledger
 - `tests/` — verification tests
 - `.github/workflows/ci.yml` — CI pipeline
 - `AGENTS.md` — project agent operating rules
 - `ARCHITECTURE.md` — stack and design rationale
 - `AGENTS_AND_SKILLS.md` — custom agent and skill inventory
 
-## Getting started
+## Quick start
 
 ```bash
 npm install
 npm run build
 npm run demo
 npm test
+npm run test:e2e
 ```
+
+## How to inspect the Decision Ledger
+
+The ledger is stored in `data/decision-ledger.json`. To view it in a browser, open `public/ledger-viewer.html` or serve the folder and inspect the generated entries.
 
 ## Hackathon relevance
 

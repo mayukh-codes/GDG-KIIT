@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevSuite Decision Ledger</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; background: #0f172a; color: #e2e8f0; }
+      .entry { border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 16px; background: #111827; }
+      .status { font-weight: bold; color: #86efac; }
+      code { background: #1e293b; padding: 2px 6px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <h1>DevSuite Decision Ledger</h1>
+    <div id="ledger"></div>
+
+    <script>
+      fetch('../data/decision-ledger.json')
+        .then((response) => response.json())
+        .then((entries) => {
+          const container = document.getElementById('ledger');
+          if (!entries || !entries.length) {
+            container.innerHTML = '<p>No ledger entries yet.</p>';
+            return;
+          }
+
+          container.innerHTML = entries.map((entry) => `
+            <div class="entry">
+              <div><strong>Agent:</strong> ${entry.agent}</div>
+              <div><strong>Action:</strong> ${entry.action}</div>
+              <div><strong>Status:</strong> <span class="status">${entry.status}</span></div>
+              <div><strong>Confidence:</strong> ${entry.confidence}</div>
+              <div><strong>Reasoning:</strong> ${entry.reasoning}</div>
+              <div><strong>Evidence:</strong><br>${(entry.evidence || []).map((item) => `<code>${item}</code><br>`).join('')}</div>
+              <div><strong>Timestamp:</strong> ${entry.timestamp}</div>
+            </div>
+          `).join('');
+        })
+        .catch(() => {
+          document.getElementById('ledger').innerHTML = '<p>Unable to load ledger.</p>';
+        });
+    </script>
+  </body>
+</html>
