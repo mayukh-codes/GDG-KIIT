@@ -6,7 +6,8 @@
 - Vitest for test verification
 - GitHub Actions for CI
 - Lightweight JSON Decision Ledger stored in `data/decision-ledger.json`
-- Simple CLI demo entrypoint to simulate agent workflow
+- Simple local web dashboard with a mode selector for agent workflows
+- CLI and local web demo entrypoints to simulate agent workflow
 
 ## Design intent
 
@@ -32,11 +33,12 @@ The project centers on a shared Decision Ledger instead of isolated automation. 
 
 ## High-level flow
 
-1. An agent ingests relevant source evidence such as a PR diff, issue, or commit history.
+1. An agent ingests relevant source evidence such as a PR diff, issue, commit history, or a test requirement.
 2. The agent analyzes the evidence and drafts a pending decision.
 3. The decision is appended to the shared Decision Ledger with confidence and evidence.
 4. A human reviews the ledger entry and approves or rejects the action.
 5. Approved actions may be executed by a downstream workflow; rejected ones are marked and ignored.
+6. The dashboard exposes a mode selector so a reviewer can switch between the PR review, changelog, bug triage, and test scaffolding workflows while inspecting the same ledger.
 
 ## Why the Decision Ledger matters
 

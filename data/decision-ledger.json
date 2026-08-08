@@ -25,5 +25,59 @@
     ],
     "status": "pending",
     "timestamp": "2026-08-08T00:10:00.000Z"
+  },
+  {
+    "id": "decision-1786166872638-237314",
+    "agent": "PR Reviewer Agent",
+    "action": "post_review_comment",
+    "reasoning": "Potential null access or unsafe payload handling detected in the changed code.",
+    "confidence": 0.9,
+    "evidence": [
+      "- const userId = payload.user.id",
+      "+ const userId = payload.user?.id"
+    ],
+    "status": "approved",
+    "timestamp": "2026-08-08T05:27:52.638Z",
+    "reviewedBy": "human"
+  },
+  {
+    "id": "decision-1786166872639-7a8688",
+    "agent": "Changelog Generator Agent",
+    "action": "write_changelog",
+    "reasoning": "Generated changelog summary from merged commit activity and project context.",
+    "confidence": 0.95,
+    "evidence": [
+      "feat: add decision ledger",
+      "fix: guard null payloads"
+    ],
+    "status": "pending",
+    "timestamp": "2026-08-08T05:27:52.639Z"
+  },
+  {
+    "id": "decision-1786166872639-4cfe58",
+    "agent": "Bug Triage Agent",
+    "action": "apply_issue_labels",
+    "reasoning": "Issue classified as critical severity based on issue text and operational impact.",
+    "confidence": 0.88,
+    "evidence": [
+      "Production outage caused by failed API token refresh during deployment"
+    ],
+    "status": "pending",
+    "timestamp": "2026-08-08T05:27:52.639Z"
+  },
+  {
+    "id": "decision-1754640000000-deploy-01",
+    "agent": "Deployment Agent",
+    "action": "provision_and_deploy_container_app",
+    "reasoning": "Prepare the DevSuite Node.js project for Azure deployment as a containerized app and validate runtime behavior before launch.",
+    "confidence": 0.9,
+    "evidence": [
+      "Project type: TypeScript Node.js CLI application",
+      "Build validated with npm run build",
+      "Demo validated with node dist/index.js --demo",
+      "Deployment target: Azure Container Apps"
+    ],
+    "status": "pending",
+    "timestamp": "2026-08-08T00:00:00.000Z"
   }
 ]

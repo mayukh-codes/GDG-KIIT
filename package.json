@@ -5,8 +5,9 @@
   "description": "DevSuite — Agent-driven developer productivity tooling with a human-approved Decision Ledger",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/index.js",
+    "start": "node dist/server.js",
     "demo": "node dist/index.js --demo",
+    "serve": "node dist/server.js",
     "lint": "eslint .",
     "test": "vitest run --passWithNoTests --exclude tests/e2e/**",
     "test:e2e": "playwright test",

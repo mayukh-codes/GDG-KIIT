@@ -18,6 +18,12 @@ Location: `src/agents/bug-triage.ts`
 
 Purpose: classify GitHub issue reports, estimate severity, and suggest owners/labels with evidence-backed reasoning.
 
+## Custom Agent: Test Scaffolding Generator Agent
+
+Location: `src/agents/test-scaffolder.ts`
+
+Purpose: draft a focused Vitest suite from a requirement statement, covering the happy path, failure handling, and regression coverage before human approval.
+
 ## Custom Skill: Decision Ledger Skill
 
 Location: `src/skills/decision-ledger.ts`

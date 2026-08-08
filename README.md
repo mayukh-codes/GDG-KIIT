@@ -33,8 +33,18 @@ All agents publish pending decisions to a shared Decision Ledger. Human approval
 npm install
 npm run build
 npm run demo
-npm test
-npm run test:e2e
+npm run serve
+```
+
+Then open http://localhost:3000 to view the ledger in the browser.
+
+## Local deployment
+
+This project can run as a local deployment with a built-in HTTP server and browser-ready ledger viewer. It does not require Azure or any paid subscription.
+
+```bash
+npm run build
+npm run serve
 ```
 
 ## How to inspect the Decision Ledger

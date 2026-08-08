@@ -21,6 +21,9 @@ export default [
         process: 'readonly',
         __dirname: 'readonly',
         setTimeout: 'readonly',
+        URL: 'readonly',
+        fetch: 'readonly',
+        NodeJS: 'readonly',
       },
     },
     plugins: {
