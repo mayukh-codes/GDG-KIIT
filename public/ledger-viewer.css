@@ -104,12 +104,20 @@ h1 {
 
 .agent-panel {
   position: relative;
-  background: rgba(15, 23, 42, 0.92);
+  background: rgba(15, 23, 42, 0.88);
   border: 1px solid var(--border);
   border-radius: 22px;
   padding: 24px 22px;
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
   overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.agent-panel.active {
+  transform: translateY(-2px);
+  background: rgba(15, 23, 42, 1);
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.32);
 }
 
 .agent-panel::before {

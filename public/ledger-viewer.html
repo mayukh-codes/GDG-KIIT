@@ -25,7 +25,7 @@
       </div>
 
       <section class="action-panels">
-        <section class="agent-panel" id="pr-review-panel">
+        <section class="agent-panel" id="pr-review-panel" data-mode="PR Reviewer">
           <h2>PR Reviewer</h2>
           <p>Enter a public GitHub repository and pull request number to create a new review decision.</p>
           <div class="form-grid">
@@ -44,7 +44,7 @@
           <div class="feedback" id="pr-feedback"></div>
         </section>
 
-        <section class="agent-panel" id="changelog-panel">
+        <section class="agent-panel" id="changelog-panel" data-mode="Changelog Generator">
           <h2>Changelog Generator</h2>
           <p>Paste commit messages or release notes, then generate a changelog decision.</p>
           <div class="form-grid full-width">
@@ -59,7 +59,7 @@
           <div class="feedback" id="changelog-feedback"></div>
         </section>
 
-        <section class="agent-panel" id="bug-triage-panel">
+        <section class="agent-panel" id="bug-triage-panel" data-mode="Bug Triage">
           <h2>Bug Triage</h2>
           <p>Describe a bug or issue, then classify severity and suggested labels.</p>
           <div class="form-grid full-width">
@@ -74,7 +74,7 @@
           <div class="feedback" id="bug-feedback"></div>
         </section>
 
-        <section class="agent-panel" id="test-scaffold-panel">
+        <section class="agent-panel" id="test-scaffold-panel" data-mode="Test Scaffolding Generator">
           <h2>Test Scaffolding Generator</h2>
           <p>Describe the behavior to test and generate a sample Vitest scaffold.</p>
           <div class="form-grid full-width">
@@ -95,6 +95,7 @@
 
     <script>
       const modeButtons = document.querySelectorAll('.mode-button');
+      const agentPanels = document.querySelectorAll('.agent-panel');
       const container = document.getElementById('ledger');
       const summary = document.getElementById('statusSummary');
 
@@ -199,11 +200,18 @@
       let ledgerEntries = [];
       let currentMode = 'all';
 
+      function updateActivePanels(mode) {
+        agentPanels.forEach((panel) => {
+          panel.classList.toggle('active', mode === 'all' || panel.dataset.mode === mode);
+        });
+      }
+
       function setActiveMode(mode) {
         currentMode = mode;
         modeButtons.forEach((button) => {
           button.classList.toggle('active', button.dataset.mode === mode);
         });
+        updateActivePanels(mode);
         renderEntries(ledgerEntries, currentMode);
       }
 
@@ -441,14 +449,12 @@
 
       container.addEventListener('click', (event) => {
         const button = event.target.closest('.action-button');
-
         if (!button) {
           return;
         }
 
         const action = button.dataset.action;
         const entryId = button.dataset.id;
-
         if (!action || !entryId) {
           return;
         }
@@ -458,36 +464,11 @@
         }
       });
 
-      document.getElementById('mode-selector').addEventListener('change', (event) => {
-        const target = event.target;
-        if (target && target.value) {
-          currentMode = target.value;
-          renderEntries(ledgerEntries, currentMode);
-        }
-      });
-
-      document.getElementById('show-full-ledger').addEventListener('click', () => {
-        renderEntries(ledgerEntries, 'all');
-      });
-
-      document.getElementById('run-pr-review').addEventListener('click', createPrReview);
-      document.getElementById('run-changelog').addEventListener('click', createChangelogDecision);
-      document.getElementById('run-bug-triage').addEventListener('click', createBugTriageDecision);
-      document.getElementById('run-test-scaffold').addEventListener('click', createTestScaffoldDecision);
-        if (!button) return;
-
-        const id = button.dataset.id;
-        const action = button.dataset.action;
-        if (!id || !action) return;
-
-        const status = action === 'approve' ? 'approved' : 'rejected';
-        submitReviewAction(id, status, button);
-      });
-
+      prRunButton.addEventListener('click', createPrReview);
       changelogRunButton.addEventListener('click', createChangelogDecision);
       bugRunButton.addEventListener('click', createBugTriageDecision);
       testRunButton.addEventListener('click', createTestScaffoldDecision);
-      prRunButton.addEventListener('click', createPrReview);
+
       refreshLedger();
     </script>
   </body>

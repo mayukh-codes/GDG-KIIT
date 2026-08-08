@@ -4,6 +4,9 @@ import path from 'path';
 import { createDecisionEntry, readLedger, writeLedger, appendDecision, reviewDecision, type DecisionEntry } from './decision-ledger';
 import { fetchPullRequestDiff, postPullRequestComment } from './core/github';
 import { summarizeDiff } from './core/llm';
+import { generateChangelog } from './agents/changelog-generator';
+import { triageIssue } from './agents/bug-triage';
+import { scaffoldTests } from './agents/test-scaffolder';
 
 function parseJsonBody(req: http.IncomingMessage): Promise<any> {
   return new Promise((resolve, reject) => {
@@ -107,6 +110,66 @@ export function createHttpServer(options: ServerOptions = {}) {
         await sendJson(res, 201, decision);
       } catch (error: unknown) {
         await sendError(res, 500, (error as Error).message || 'Unable to process PR review.');
+      }
+
+      return;
+    }
+
+    if (url.pathname === '/api/changelog' && req.method === 'POST') {
+      try {
+        const body = await parseJsonBody(req);
+        const commits = Array.isArray(body.commits) ? body.commits.map(String).filter(Boolean) : [];
+
+        if (!commits.length) {
+          await sendError(res, 400, 'Please provide an array of commit messages.');
+          return;
+        }
+
+        const result = generateChangelog(commits);
+        appendDecision(result.decision, ledgerPath);
+        await sendJson(res, 201, result);
+      } catch (error: unknown) {
+        await sendError(res, 500, (error as Error).message || 'Unable to generate changelog decision.');
+      }
+
+      return;
+    }
+
+    if (url.pathname === '/api/bug-triage' && req.method === 'POST') {
+      try {
+        const body = await parseJsonBody(req);
+        const description = String(body.description || '').trim();
+
+        if (!description) {
+          await sendError(res, 400, 'Please provide a bug description.');
+          return;
+        }
+
+        const result = triageIssue(description);
+        appendDecision(result.decision, ledgerPath);
+        await sendJson(res, 201, result);
+      } catch (error: unknown) {
+        await sendError(res, 500, (error as Error).message || 'Unable to triage bug.');
+      }
+
+      return;
+    }
+
+    if (url.pathname === '/api/test-scaffold' && req.method === 'POST') {
+      try {
+        const body = await parseJsonBody(req);
+        const requirement = String(body.requirement || '').trim();
+
+        if (!requirement) {
+          await sendError(res, 400, 'Please provide a test requirement.');
+          return;
+        }
+
+        const result = scaffoldTests(requirement);
+        appendDecision(result.decision, ledgerPath);
+        await sendJson(res, 201, result);
+      } catch (error: unknown) {
+        await sendError(res, 500, (error as Error).message || 'Unable to generate test scaffold decision.');
       }
 
       return;
