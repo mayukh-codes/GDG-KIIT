@@ -13,6 +13,7 @@ export type DecisionEntry = {
   status: DecisionStatus;
   timestamp: string;
   reviewedBy?: string;
+  metadata?: Record<string, string>;
 };
 
 export type CreateDecisionInput = {
