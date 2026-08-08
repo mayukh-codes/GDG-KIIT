@@ -1,0 +1,31 @@
+{
+  "name": "devsuite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DevSuite — Agent-driven developer productivity tooling with a human-approved Decision Ledger",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "demo": "node dist/index.js --demo",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests --exclude tests/e2e/**",
+    "test:e2e": "playwright test",
+    "prepare": "husky install",
+    "precommit": "npm run lint && npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.16.0",
+    "husky": "^9.1.0",
+    "lint-staged": "^15.1.0",
+    "playwright": "^1.49.1",
+    "typescript": "^5.8.0",
+    "vitest": "^2.1.0"
+  }
+}

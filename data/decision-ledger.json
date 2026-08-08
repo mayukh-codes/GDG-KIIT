@@ -1,0 +1,29 @@
+[
+  {
+    "id": "decision-demo-001",
+    "agent": "PR Reviewer Agent",
+    "action": "post_review_comment",
+    "reasoning": "Possible null dereference detected in API payload handling.",
+    "confidence": 0.91,
+    "evidence": [
+      "diff: - const userId = payload.user.id",
+      "diff: + const userId = payload.user?.id"
+    ],
+    "status": "approved",
+    "timestamp": "2026-08-08T00:00:00.000Z",
+    "reviewedBy": "human"
+  },
+  {
+    "id": "decision-demo-002",
+    "agent": "Changelog Generator Agent",
+    "action": "write_changelog",
+    "reasoning": "Release notes should highlight the bug fix and docs update.",
+    "confidence": 0.96,
+    "evidence": [
+      "commit: fix: guard null payload fields",
+      "commit: docs: clarify setup instructions"
+    ],
+    "status": "pending",
+    "timestamp": "2026-08-08T00:10:00.000Z"
+  }
+]

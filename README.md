@@ -1,0 +1,60 @@
+# DevSuite
+
+DevSuite is an Agent-Driven Lifecycle (ADLC) developer productivity toolkit built for the Deploy or Die hackathon, Track B: Developer Productivity Tools.
+
+## Why this project exists
+
+This repo demonstrates the core ADLC principle: AI agents do not act silently. Each agent writes its intended action to a shared, auditable Decision Ledger before a human reviewer can approve or reject it. The ledger captures the agent's rationale, confidence, and evidence, which makes the lifecycle transparent and reviewable.
+
+## Core concept
+
+The app focuses on three agents:
+
+1. PR Reviewer Agent
+2. Changelog Generator Agent
+3. Bug Triage Agent
+
+All agents publish pending decisions to a shared Decision Ledger. Human approval is required for risky changes, and low-risk actions may still be auto-approved with a clear audit trail.
+
+## Repository structure
+
+- `src/` — TypeScript source for the agent logic and ledger
+- `data/` — ledger JSON artifacts and sample decisions
+- `tests/` — verification tests
+- `.github/workflows/ci.yml` — CI pipeline
+- `AGENTS.md` — project agent operating rules
+- `ARCHITECTURE.md` — stack and design rationale
+- `AGENTS_AND_SKILLS.md` — custom agent and skill inventory
+
+## Getting started
+
+```bash
+npm install
+npm run build
+npm run demo
+npm test
+```
+
+## Hackathon relevance
+
+This project is intentionally structured to satisfy the hard gates for the ADLC challenge:
+
+- Architecture document exists
+- Agent rules file exists
+- Working code builds and runs
+- Custom agent and custom skill are committed and documented
+- GitHub Actions CI pipeline is present and passing
+
+## Decision Ledger
+
+The Decision Ledger is a lightweight JSON log that stores entries like:
+
+- agent name
+- action requested
+- reasoning
+- confidence score
+- evidence
+- status (`pending`, `approved`, or `rejected`)
+- timestamp
+
+This makes human-in-the-loop governance visible and auditable in the repo itself.
