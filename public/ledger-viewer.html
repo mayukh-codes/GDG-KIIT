@@ -4,274 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DevSuite Decision Ledger</title>
-    <style>
-      :root {
-        --bg: #0b1020;
-        --panel: #121a2a;
-        --panel-alt: #171f31;
-        --panel-soft: #0f1729;
-        --border: rgba(148, 163, 184, 0.22);
-        --text: #e5edf9;
-        --muted: #9aa8bf;
-        --blue: #3b82f6;
-        --blue-soft: rgba(59, 130, 246, 0.18);
-        --green: #22c55e;
-        --green-soft: rgba(34, 197, 94, 0.16);
-        --yellow: #fbbf24;
-        --yellow-soft: rgba(251, 191, 36, 0.14);
-        --red: #ef4444;
-        --red-soft: rgba(239, 68, 68, 0.14);
-        --shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
-      }
-
-      * { box-sizing: border-box; }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background: radial-gradient(circle at top, #101a2c 0%, var(--bg) 40%, #070d18 100%);
-        color: var(--text);
-      }
-
-      .shell {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 28px 20px 60px;
-      }
-
-      .header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 16px;
-        margin-bottom: 24px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid var(--border);
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(2rem, 3vw, 2.7rem);
-        letter-spacing: -0.04em;
-      }
-
-      .subtitle {
-        color: var(--muted);
-        font-size: 0.95rem;
-        margin-top: 8px;
-      }
-
-      .status-summary {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border: 1px solid var(--border);
-        background: rgba(15, 23, 42, 0.7);
-        border-radius: 999px;
-        padding: 8px 12px;
-        font-size: 0.78rem;
-        color: var(--muted);
-      }
-
-      .toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin: 24px 0 28px;
-      }
-
-      .mode-button {
-        appearance: none;
-        border: 1px solid var(--border);
-        background: rgba(15, 23, 42, 0.8);
-        color: var(--text);
-        border-radius: 12px;
-        padding: 11px 16px;
-        cursor: pointer;
-        font-weight: 700;
-        letter-spacing: 0.01em;
-        transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
-      }
-
-      .mode-button:hover {
-        transform: translateY(-1px);
-        border-color: rgba(148, 163, 184, 0.45);
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.38);
-      }
-
-      .mode-button.active {
-        background: linear-gradient(135deg, var(--blue), #2563eb);
-        border-color: rgba(96, 165, 250, 0.8);
-        box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
-      }
-
-      .mode-button:focus-visible {
-        outline: 2px solid rgba(96, 165, 250, 0.8);
-        outline-offset: 2px;
-      }
-
-      #ledger {
-        display: grid;
-        gap: 18px;
-      }
-
-      .entry {
-        background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(15, 23, 42, 0.96));
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        box-shadow: var(--shadow);
-        padding: 18px 18px 14px;
-      }
-
-      .entry-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 10px;
-      }
-
-      .agent-name {
-        margin: 0;
-        font-size: 1.12rem;
-        letter-spacing: -0.02em;
-      }
-
-      .status-badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 88px;
-        border-radius: 999px;
-        padding: 6px 12px;
-        font-size: 0.72rem;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        border: 1px solid transparent;
-      }
-
-      .status-approved { background: var(--green-soft); color: #a7f3d0; border-color: rgba(34, 197, 94, 0.4); }
-      .status-pending { background: var(--yellow-soft); color: #fcd34d; border-color: rgba(251, 191, 36, 0.35); }
-      .status-rejected { background: var(--red-soft); color: #fca5a5; border-color: rgba(239, 68, 68, 0.38); }
-
-      .meta-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 10px;
-        color: var(--muted);
-        font-size: 0.8rem;
-      }
-
-      .meta-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: rgba(15, 23, 42, 0.9);
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        padding: 6px 10px;
-      }
-
-      .confidence-box {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .confidence-value {
-        font-weight: 700;
-        color: #bfdbfe;
-        font-size: 0.8rem;
-      }
-
-      .confidence-bar {
-        position: relative;
-        width: 96px;
-        height: 8px;
-        border-radius: 999px;
-        background: rgba(148, 163, 184, 0.18);
-        overflow: hidden;
-        border: 1px solid rgba(148, 163, 184, 0.18);
-      }
-
-      .confidence-bar > span {
-        position: absolute;
-        inset: 0 auto 0 0;
-        border-radius: inherit;
-        background: linear-gradient(90deg, #60a5fa, #34d399);
-      }
-
-      .reasoning,
-      .evidence {
-        margin-top: 12px;
-        background: rgba(15, 23, 42, 0.72);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 12px 14px;
-      }
-
-      .label {
-        display: inline-block;
-        margin-bottom: 8px;
-        color: var(--muted);
-        font-size: 0.74rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .reasoning-text,
-      .evidence-list {
-        margin: 0;
-        color: #dfeaf7;
-        line-height: 1.55;
-      }
-
-      .evidence-list {
-        padding-left: 20px;
-      }
-
-      .timestamp {
-        display: flex;
-        justify-content: flex-end;
-        margin-top: 12px;
-        color: var(--muted);
-        font-size: 0.72rem;
-      }
-
-      .empty-state {
-        border: 1px dashed var(--border);
-        background: rgba(15, 23, 42, 0.5);
-        border-radius: 18px;
-        padding: 42px 18px;
-        color: var(--muted);
-        text-align: center;
-      }
-
-      @media (max-width: 760px) {
-        .header {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-
-        .entry-header {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-
-        .toolbar {
-          gap: 8px;
-        }
-
-        .mode-button {
-          flex: 1 1 calc(50% - 12px);
-          min-width: 140px;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="ledger-viewer.css?v=1.0.2" />
   </head>
   <body>
     <div class="shell">
@@ -280,7 +13,7 @@
           <h1>DevSuite Decision Ledger</h1>
           <div class="subtitle">Human-approved actions and evidence for each agent workflow</div>
         </div>
-        <div class="status-summary" id="statusSummary">Full ledger</div>
+        <button class="status-summary" id="statusSummary" type="button" aria-label="Show full ledger">Full ledger</button>
       </header>
 
       <div class="toolbar" id="mode-selector" aria-label="Agent mode selector">
@@ -288,8 +21,74 @@
         <button class="mode-button" type="button" data-mode="PR Reviewer">PR Reviewer</button>
         <button class="mode-button" type="button" data-mode="Changelog Generator">Changelog Generator</button>
         <button class="mode-button" type="button" data-mode="Bug Triage">Bug Triage</button>
-        <button class="mode-button" type="button" data-mode="Test Scaffolding Generator">Test Scaffolding Generator</button>
+        <button class="mode-button" type="button" data-mode="Test Scaffolding Generator">Test Scaffolding</button>
       </div>
+
+      <section class="action-panels">
+        <section class="agent-panel" id="pr-review-panel">
+          <h2>PR Reviewer</h2>
+          <p>Enter a public GitHub repository and pull request number to create a new review decision.</p>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="pr-repo">Repository</label>
+              <input id="pr-repo" type="text" placeholder="owner/repo" aria-label="Repository" />
+            </div>
+            <div class="form-field">
+              <label for="pr-number">PR Number</label>
+              <input id="pr-number" type="number" placeholder="123" aria-label="Pull request number" />
+            </div>
+            <div class="form-field">
+              <button class="btn-primary" id="pr-run-button" type="button">Run Review</button>
+            </div>
+          </div>
+          <div class="feedback" id="pr-feedback"></div>
+        </section>
+
+        <section class="agent-panel" id="changelog-panel">
+          <h2>Changelog Generator</h2>
+          <p>Paste commit messages or release notes, then generate a changelog decision.</p>
+          <div class="form-grid full-width">
+            <div class="form-field full-width">
+              <label for="changelog-commits">Commit Messages</label>
+              <textarea id="changelog-commits" placeholder="feat: add login\nfix: resolve crash on start" aria-label="Commit messages"></textarea>
+            </div>
+            <div class="form-field">
+              <button class="btn-primary" id="changelog-run-button" type="button">Generate Changelog</button>
+            </div>
+          </div>
+          <div class="feedback" id="changelog-feedback"></div>
+        </section>
+
+        <section class="agent-panel" id="bug-triage-panel">
+          <h2>Bug Triage</h2>
+          <p>Describe a bug or issue, then classify severity and suggested labels.</p>
+          <div class="form-grid full-width">
+            <div class="form-field full-width">
+              <label for="bug-description">Issue Description</label>
+              <textarea id="bug-description" placeholder="The app crashes when saving a profile." aria-label="Issue description"></textarea>
+            </div>
+            <div class="form-field">
+              <button class="btn-primary" id="bug-run-button" type="button">Triage Issue</button>
+            </div>
+          </div>
+          <div class="feedback" id="bug-feedback"></div>
+        </section>
+
+        <section class="agent-panel" id="test-scaffold-panel">
+          <h2>Test Scaffolding Generator</h2>
+          <p>Describe the behavior to test and generate a sample Vitest scaffold.</p>
+          <div class="form-grid full-width">
+            <div class="form-field full-width">
+              <label for="test-requirement">Requirement or User Story</label>
+              <textarea id="test-requirement" placeholder="Create acceptance tests for the login flow." aria-label="Test requirement"></textarea>
+            </div>
+            <div class="form-field">
+              <button class="btn-primary" id="test-run-button" type="button">Generate Test Scaffold</button>
+            </div>
+          </div>
+          <div class="feedback" id="test-feedback"></div>
+        </section>
+      </section>
 
       <main id="ledger"></main>
     </div>
@@ -312,9 +111,18 @@
         rejected: 'status-rejected',
       };
 
+      function escapeHtml(value) {
+        return String(value || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function formatModeLabel(mode) {
         if (mode === 'all') return 'Full ledger';
-        return mode;
+        return `Filtered: ${mode}`;
       }
 
       function renderEntries(entries, mode) {
@@ -330,7 +138,7 @@
           : entries.filter((entry) => entry.agent === agentName);
 
         if (!filteredEntries.length) {
-          container.innerHTML = `<div class="empty-state">No decisions found for ${formatModeLabel(mode)}.</div>`;
+          container.innerHTML = `<div class="empty-state">No decisions found for ${escapeHtml(formatModeLabel(mode))}.</div>`;
           summary.textContent = formatModeLabel(mode);
           return;
         }
@@ -349,7 +157,7 @@
               </div>
 
               <div class="meta-row">
-                <span class="meta-pill">Action: ${entry.action}</span>
+                <span class="meta-pill">Action: ${escapeHtml(entry.action)}</span>
                 <span class="meta-pill confidence-box">
                   <span>Confidence</span>
                   <span class="confidence-value">${confidenceValue.toFixed(0)}%</span>
@@ -359,15 +167,28 @@
 
               <div class="reasoning">
                 <span class="label">Reasoning</span>
-                <p class="reasoning-text">${entry.reasoning}</p>
+                <p class="reasoning-text">${escapeHtml(entry.reasoning)}</p>
               </div>
 
               <div class="evidence">
                 <span class="label">Evidence</span>
                 <ul class="evidence-list">
-                  ${(entry.evidence || []).map((item) => `<li>${item}</li>`).join('')}
+                  ${(entry.evidence || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
                 </ul>
               </div>
+
+              ${entry.metadata ? `
+                <div class="metadata-row">
+                  ${Object.entries(entry.metadata).map(([key, value]) => `<span class="metadata-pill">${escapeHtml(key)}: ${escapeHtml(value)}</span>`).join('')}
+                </div>
+              ` : ''}
+
+              ${entry.status === 'pending' ? `
+                <div class="card-actions">
+                  <button class="action-button approve" data-action="approve" data-id="${entry.id}">Approve</button>
+                  <button class="action-button reject" data-action="reject" data-id="${entry.id}">Reject</button>
+                </div>
+              ` : ''}
 
               <div class="timestamp">${entry.timestamp}</div>
             </article>
@@ -378,24 +199,296 @@
       let ledgerEntries = [];
       let currentMode = 'all';
 
+      function setActiveMode(mode) {
+        currentMode = mode;
+        modeButtons.forEach((button) => {
+          button.classList.toggle('active', button.dataset.mode === mode);
+        });
+        renderEntries(ledgerEntries, currentMode);
+      }
+
       modeButtons.forEach((button) => {
         button.addEventListener('click', () => {
-          currentMode = button.dataset.mode;
-          modeButtons.forEach((entry) => entry.classList.toggle('active', entry === button));
-          renderEntries(ledgerEntries, currentMode);
+          setActiveMode(button.dataset.mode);
         });
       });
 
-      fetch('/api/ledger')
-        .then((response) => response.json())
-        .then((entries) => {
+      summary.addEventListener('click', () => {
+        setActiveMode('all');
+      });
+
+      const prRepoInput = document.getElementById('pr-repo');
+      const prNumberInput = document.getElementById('pr-number');
+      const prRunButton = document.getElementById('pr-run-button');
+      const prFeedback = document.getElementById('pr-feedback');
+      const changelogCommitsInput = document.getElementById('changelog-commits');
+      const changelogRunButton = document.getElementById('changelog-run-button');
+      const changelogFeedback = document.getElementById('changelog-feedback');
+      const bugDescriptionInput = document.getElementById('bug-description');
+      const bugRunButton = document.getElementById('bug-run-button');
+      const bugFeedback = document.getElementById('bug-feedback');
+      const testRequirementInput = document.getElementById('test-requirement');
+      const testRunButton = document.getElementById('test-run-button');
+      const testFeedback = document.getElementById('test-feedback');
+
+      function showFeedback(element, message, type = 'error') {
+        element.textContent = message;
+        element.className = `feedback ${type}`;
+      }
+
+      function clearFeedback(element) {
+        element.textContent = '';
+        element.className = 'feedback';
+      }
+
+      async function refreshLedger() {
+        try {
+          const response = await fetch('/api/ledger');
+          const entries = await response.json();
           ledgerEntries = entries || [];
           renderEntries(ledgerEntries, currentMode);
-        })
-        .catch(() => {
+        } catch (error) {
           container.innerHTML = '<div class="empty-state">Unable to load ledger.</div>';
           summary.textContent = 'Full ledger';
-        });
+        }
+      }
+
+      async function createPrReview() {
+        clearFeedback(prFeedback);
+        prRunButton.disabled = true;
+        const originalText = prRunButton.textContent;
+        prRunButton.textContent = 'Reviewing...';
+        const repo = prRepoInput.value.trim();
+        const pullNumber = Number(prNumberInput.value);
+
+        if (!repo || !repo.includes('/') || Number.isNaN(pullNumber) || pullNumber <= 0) {
+          showFeedback(prFeedback, 'Please enter a valid owner/repo and PR number.');
+          prRunButton.disabled = false;
+          prRunButton.textContent = originalText;
+          return;
+        }
+
+        try {
+          const response = await fetch('/api/pr-review', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ repo, pullNumber }),
+          });
+
+          const result = await response.json();
+          if (!response.ok) {
+            showFeedback(prFeedback, result.error || 'Unable to create PR review.');
+            return;
+          }
+
+          showFeedback(prFeedback, 'PR review decision created and added to the ledger.', 'success');
+          prRepoInput.value = '';
+          prNumberInput.value = '';
+          await refreshLedger();
+        } catch (error) {
+          showFeedback(prFeedback, error.message || 'Network error while creating PR review.');
+        } finally {
+          prRunButton.disabled = false;
+          prRunButton.textContent = originalText;
+        }
+      }
+
+      async function createChangelogDecision() {
+        clearFeedback(changelogFeedback);
+        changelogRunButton.disabled = true;
+        const originalText = changelogRunButton.textContent;
+        changelogRunButton.textContent = 'Generating...';
+        const commits = changelogCommitsInput.value.trim();
+
+        if (!commits) {
+          showFeedback(changelogFeedback, 'Please enter commit messages to generate a changelog.', 'error');
+          changelogRunButton.disabled = false;
+          changelogRunButton.textContent = originalText;
+          return;
+        }
+
+        try {
+          const response = await fetch('/api/changelog', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ commits: commits.split('\n').filter(Boolean) }),
+          });
+
+          const result = await response.json();
+          if (!response.ok) {
+            showFeedback(changelogFeedback, result.error || 'Unable to generate changelog.');
+            return;
+          }
+
+          showFeedback(changelogFeedback, 'Changelog decision generated and added to the ledger.', 'success');
+          changelogCommitsInput.value = '';
+          await refreshLedger();
+        } catch (error) {
+          showFeedback(changelogFeedback, error.message || 'Network error while generating changelog.');
+        } finally {
+          changelogRunButton.disabled = false;
+          changelogRunButton.textContent = originalText;
+        }
+      }
+
+      async function createBugTriageDecision() {
+        clearFeedback(bugFeedback);
+        bugRunButton.disabled = true;
+        const originalText = bugRunButton.textContent;
+        bugRunButton.textContent = 'Triaging...';
+        const description = bugDescriptionInput.value.trim();
+
+        if (!description) {
+          showFeedback(bugFeedback, 'Please enter an issue description to triage.', 'error');
+          bugRunButton.disabled = false;
+          bugRunButton.textContent = originalText;
+          return;
+        }
+
+        try {
+          const response = await fetch('/api/bug-triage', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ description }),
+          });
+
+          const result = await response.json();
+          if (!response.ok) {
+            showFeedback(bugFeedback, result.error || 'Unable to triage bug.');
+            return;
+          }
+
+          showFeedback(bugFeedback, 'Bug triage decision generated and added to the ledger.', 'success');
+          bugDescriptionInput.value = '';
+          await refreshLedger();
+        } catch (error) {
+          showFeedback(bugFeedback, error.message || 'Network error while triaging bug.');
+        } finally {
+          bugRunButton.disabled = false;
+          bugRunButton.textContent = originalText;
+        }
+      }
+
+      async function createTestScaffoldDecision() {
+        clearFeedback(testFeedback);
+        testRunButton.disabled = true;
+        const originalText = testRunButton.textContent;
+        testRunButton.textContent = 'Scaffolding...';
+        const requirement = testRequirementInput.value.trim();
+
+        if (!requirement) {
+          showFeedback(testFeedback, 'Please enter a test requirement to generate scaffolding.', 'error');
+          testRunButton.disabled = false;
+          testRunButton.textContent = originalText;
+          return;
+        }
+
+        try {
+          const response = await fetch('/api/test-scaffold', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ requirement }),
+          });
+
+          const result = await response.json();
+          if (!response.ok) {
+            showFeedback(testFeedback, result.error || 'Unable to generate test scaffold.');
+            return;
+          }
+
+          showFeedback(testFeedback, 'Test scaffold decision generated and added to the ledger.', 'success');
+          testRequirementInput.value = '';
+          await refreshLedger();
+        } catch (error) {
+          showFeedback(testFeedback, error.message || 'Network error while generating test scaffold.');
+        } finally {
+          testRunButton.disabled = false;
+          testRunButton.textContent = originalText;
+        }
+      }
+
+      async function submitReviewAction(id, status, button) {
+        const originalText = button?.textContent;
+        if (button) {
+          button.disabled = true;
+          button.textContent = status === 'approved' ? 'Approving...' : 'Rejecting...';
+        }
+
+        try {
+          const response = await fetch(`/api/ledger/${encodeURIComponent(id)}/review`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status }),
+          });
+          const result = await response.json();
+
+          if (!response.ok) {
+            showFeedback(prFeedback, result.error || `Unable to ${status} the review.`);
+            return;
+          }
+
+          showFeedback(prFeedback, `Decision ${status}ed successfully.`, 'success');
+          await refreshLedger();
+        } catch (error) {
+          showFeedback(prFeedback, error.message || `Network error while ${status}ing review.`);
+        } finally {
+          if (button) {
+            button.disabled = false;
+            button.textContent = originalText;
+          }
+        }
+      }
+
+      container.addEventListener('click', (event) => {
+        const button = event.target.closest('.action-button');
+
+        if (!button) {
+          return;
+        }
+
+        const action = button.dataset.action;
+        const entryId = button.dataset.id;
+
+        if (!action || !entryId) {
+          return;
+        }
+
+        if (action === 'approve' || action === 'reject') {
+          submitReviewAction(entryId, action, button);
+        }
+      });
+
+      document.getElementById('mode-selector').addEventListener('change', (event) => {
+        const target = event.target;
+        if (target && target.value) {
+          currentMode = target.value;
+          renderEntries(ledgerEntries, currentMode);
+        }
+      });
+
+      document.getElementById('show-full-ledger').addEventListener('click', () => {
+        renderEntries(ledgerEntries, 'all');
+      });
+
+      document.getElementById('run-pr-review').addEventListener('click', createPrReview);
+      document.getElementById('run-changelog').addEventListener('click', createChangelogDecision);
+      document.getElementById('run-bug-triage').addEventListener('click', createBugTriageDecision);
+      document.getElementById('run-test-scaffold').addEventListener('click', createTestScaffoldDecision);
+        if (!button) return;
+
+        const id = button.dataset.id;
+        const action = button.dataset.action;
+        if (!id || !action) return;
+
+        const status = action === 'approve' ? 'approved' : 'rejected';
+        submitReviewAction(id, status, button);
+      });
+
+      changelogRunButton.addEventListener('click', createChangelogDecision);
+      bugRunButton.addEventListener('click', createBugTriageDecision);
+      testRunButton.addEventListener('click', createTestScaffoldDecision);
+      prRunButton.addEventListener('click', createPrReview);
+      refreshLedger();
     </script>
   </body>
 </html>

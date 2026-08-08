@@ -3,7 +3,7 @@ import { createHttpServer } from '../src/server';
 
 describe('local deployment server', () => {
   it('serves health and ledger endpoints', async () => {
-    const server = createHttpServer(0);
+    const server = createHttpServer();
 
     await new Promise<void>((resolve) => {
       server.listen(0, resolve);
